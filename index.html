@@ -843,10 +843,9 @@ async function loadEmployeeDatabase(showMessage = false) {
   status.innerHTML = '<span class="status-dot"></span> Loading';
   refresh.disabled = true;
   try {
-    const response = await fetch("./api/database", {
+    const response = await fetch("./test-data/database.xlsx", {
       method: "GET",
-      cache: "no-store",
-      headers: { "Accept": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
+      cache: "no-store"
     });
     if (!response.ok) {
       throw new Error(response.status === 404
@@ -867,7 +866,7 @@ async function loadEmployeeDatabase(showMessage = false) {
       lastModified ? new Date(lastModified).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) :
       (etag ? "Latest R2 version" : "Loaded from R2");
     status.className = "db-status online";
-    status.innerHTML = '<span class="status-dot"></span> Connected to R2';
+    status.innerHTML = '<span class="status-dot"></span> Connected to GitHub Test Data';
     if (showMessage) alert("Employee database refreshed successfully.");
   } catch (error) {
     console.error("Employee database loading failed:", error);
